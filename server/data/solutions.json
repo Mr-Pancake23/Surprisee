@@ -1,0 +1,18 @@
+{
+  "cipher-poe": {"solution":"Nevermore shall the raven flee.","token":"RAVEN1845"},
+  "cipher-shelley": {"solution":"Knowledge is dangerous when uncontrolled.","token":"GRIMoire2026"},
+  "cipher-olympus": {"solution":"Beware the curse of the titan son.","token":"OLYMPUS77"},
+  "cipher-valhalla": {"solution":"Sword of summer cuts through darkness.","token":"VALHALLA88"},
+  "cipher-horus": {"solution":"Magic is the tongue of the ancient gods.","token":"HORUS90"},
+  "cipher-hogwarts": {"solution":"I solemnly swear that I am up to no good.","token":"MARAUDER99"},
+  "cipher-gondor": {"solution":"One ring to rule them all.","token":"GONDOR50"},
+  "cipher-pantheon": {"solution":"Name me one hero who was happy.","token":"TROJAN60"},
+  "cipher-thunderhead": {"solution":"Morality is the pulse of civilization.","token":"SCYTHE75"},
+  "cipher-free": {"solution":"Free knowledge belongs to those who seek it.","token":"FREE100"},
+  "anagram-shadow": {"solution":"Tom Marvolo Riddle","token":"ANAGRAM01"},
+  "anagram-raven": {"solution":"The raven nevermore","token":"ANAGRAM02"},
+  "anagram-sherlock": {"solution":"Elementary my dear Watson","token":"ANAGRAM03"},
+  "anagram-dracula": {"solution":"Count Dracula lives","token":"ANAGRAM04"},
+  "anagram-gatsby": {"solution":"The great Gatsby","token":"ANAGRAM05"},
+  "anagram-hamlet": {"solution":"To be or not to be","token":"ANAGRAM06"}
+}

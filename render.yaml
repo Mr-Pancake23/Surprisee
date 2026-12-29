@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: obsidian-athenaeum
+    runtime: node
+    plan: starter
+    branch: main
+    buildCommand: npm ci --include=dev && npm test && npm run build && npm prune --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    numInstances: 1
+    disk:
+      name: athenaeum-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data

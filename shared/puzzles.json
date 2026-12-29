@@ -1,0 +1,18 @@
+[
+  {"id":"cipher-poe","title":"The Raven's Cryptogram","encoded":"Qhyhupruh vkdoo wkh dryhq iohh.","hint":"Caesar Shift +3 (A becomes D, B becomes E)","reward":50,"kind":"cipher","motif":"raven"},
+  {"id":"cipher-shelley","title":"Promethean Secret Code","encoded":"Kqrzohgjh lv gqjhurxv zk3q xqfrqwuroyohg.","hint":"Decipher Victor's laboratory cipher.","reward":75,"kind":"cipher","motif":"flame"},
+  {"id":"cipher-olympus","title":"The Olympian Oracle Cipher","encoded":"Bhdduh wkh fxuvh ri wkh wjwdq vrq.","hint":"A Greek prophecy; the alphabet has shifted by three.","reward":77,"kind":"cipher","motif":"laurel"},
+  {"id":"cipher-valhalla","title":"Runes of Valhalla","encoded":"Vzrug ri vxpphu fxwv wkurgjk gdunqhvv.","hint":"Norse Runic Shift +3.","reward":88,"kind":"cipher","motif":"runes"},
+  {"id":"cipher-horus","title":"Eye of Horus Secret Code","encoded":"Pdjlf lv wkh wrqjxh ri wkh dqflhqw jrgv.","hint":"The Egyptian House of Life Cipher uses Shift +3.","reward":90,"kind":"cipher","motif":"eye"},
+  {"id":"cipher-hogwarts","title":"Marauder's Inscription","encoded":"L vrohpqob vzhdu wkdw L dp xs wr qr jrrh.","hint":"Unfold the parchment with Caesar +3.","reward":99,"kind":"cipher","motif":"map"},
+  {"id":"cipher-gondor","title":"Ring of Power Elvish Runes","encoded":"Rqh ulqj wr uxoh wkhp doo.","hint":"Elvish Black Speech Shift +3.","reward":50,"kind":"cipher","motif":"ring"},
+  {"id":"cipher-pantheon","title":"Trojan Heroic Cryptogram","encoded":"Qdph ph rqh khur zkr zdv kdssb.","hint":"Homeric Iliad Cipher (Shift +3).","reward":60,"kind":"cipher","motif":"horse"},
+  {"id":"cipher-thunderhead","title":"Thunderhead Scythe Algorithm","encoded":"Prudolwb lv wkh sxovh ri flylolcdwlrq.","hint":"Scythe Artificial Intelligence Shift +3.","reward":75,"kind":"cipher","motif":"storm"},
+  {"id":"cipher-free","title":"The Ancient Archmage Token","encoded":"FREE100","hint":"A master cipher token for the most generous reward.","reward":100,"kind":"cipher","motif":"sigil"},
+  {"id":"anagram-shadow","title":"The Shadow's Name","encoded":"I am Lord Voldemort","hint":"Unscramble the letters to reveal the Dark Lord's true name.","reward":85,"kind":"anagram","motif":"shadow"},
+  {"id":"anagram-raven","title":"Poe's Raven Anagram","encoded":"More never the raven","hint":"Rearrange the words: Poe's famous bird and its refrain.","reward":80,"kind":"anagram","motif":"raven"},
+  {"id":"anagram-sherlock","title":"Sherlock's Deduction","encoded":"Dear elementary my Watson","hint":"Holmes' famous phrase — unscramble the words.","reward":82,"kind":"anagram","motif":"lens"},
+  {"id":"anagram-dracula","title":"Count's Transylvania","encoded":"Vlad lives cut curd","hint":"The vampire's name and castle — rearrange the words.","reward":78,"kind":"anagram","motif":"moon"},
+  {"id":"anagram-gatsby","title":"The Great Gatsby","encoded":"Gatsby great the","hint":"Fitzgerald's millionaire — scramble and unscramble.","reward":84,"kind":"anagram","motif":"art-deco"},
+  {"id":"anagram-hamlet","title":"Hamlet's Soliloquy","encoded":"Be to be or to not","hint":"Shakespeare's most famous line — restore the word order.","reward":86,"kind":"anagram","motif":"quill"}
+]
