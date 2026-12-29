@@ -1,4 +1,5 @@
 import type { Book } from "../data/books";
+import { bookRarities } from "../data/rarities";
 import { BookCover } from "./BookCover";
 import { Icon } from "./Icon";
 
@@ -10,6 +11,7 @@ type BookCardProps = {
 };
 
 export function BookCard({ book, saved, onRead, onToggleSaved }: BookCardProps) {
+  const rarity = bookRarities[book.id] ?? "Curated";
   return (
     <article className="book-card group">
       <button
@@ -19,6 +21,7 @@ export function BookCard({ book, saved, onRead, onToggleSaved }: BookCardProps) 
         type="button"
       >
         <BookCover book={book} />
+        <span className={`book-rarity${rarity === "Curated" ? " book-rarity--curated" : ""}`}>{rarity}</span>
         <span className="cover-read-link">
           <span>Open book</span>
           <Icon name="arrow" />

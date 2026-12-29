@@ -1,16 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
 import { api, type User, type Vault } from "./api/client";
 import { AccountDialog } from "./components/AccountDialog";
+import { AmbientMusicPlayer } from "./components/AmbientMusicPlayer";
 import { BookCard } from "./components/BookCard";
 import { BookCover } from "./components/BookCover";
+import { ConceptLandingPage } from "./components/ConceptLandingPage";
 import { Icon } from "./components/Icon";
 import { PuzzleCard } from "./components/PuzzleCard";
 import { ReadingDialog } from "./components/ReadingDialog";
+import { ScholarTools } from "./components/ScholarTools";
 import { books, genres, type Book } from "./data/books";
 import { puzzles, type Puzzle } from "./data/puzzles";
 
 type Theme = "dark" | "light";
-type View = "library" | "vault" | "ciphers";
+type View = "library" | "vault" | "ciphers" | "tools";
 type Catalog = { books: Book[]; puzzles: Puzzle[] };
 
 const emptyVault: Vault = { books: [], solved: {}, coins: 0 };
@@ -26,6 +29,12 @@ function readTheme(): Theme {
 }
 
 function App() {
+  return window.location.pathname.replace(/\/+$/, "") === "/landing"
+    ? <ConceptLandingPage />
+    : <LibraryApp />;
+}
+
+function LibraryApp() {
   const [theme, setTheme] = useState<Theme>(readTheme);
   const [view, setView] = useState<View>("library");
   const [catalog, setCatalog] = useState<Catalog>({ books, puzzles });
@@ -100,7 +109,7 @@ function App() {
     setView(nextView);
     setQuery("");
     setVisibleBookCount(12);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   async function toggleBook(book: Book) {
@@ -159,6 +168,9 @@ function App() {
             <button aria-current={view === "ciphers" ? "page" : undefined} className={`nav-link${view === "ciphers" ? " is-current" : ""}`} onClick={() => navigate("ciphers")} type="button">
               Gothic Ciphers
             </button>
+            <button aria-current={view === "tools" ? "page" : undefined} className={`nav-link${view === "tools" ? " is-current" : ""}`} onClick={() => navigate("tools")} type="button">
+              Scholar Tools
+            </button>
           </nav>
           <div className="header-actions">
             {user ? (
@@ -192,7 +204,7 @@ function App() {
                     A library for the curious. Wander the archives, keep a few words close, and follow the ciphers hidden in the margins.
                   </p>
                   <div className="hero-actions">
-                    <button className="button button--gold" onClick={() => document.getElementById("archives")?.scrollIntoView({ behavior: "smooth" })} type="button">
+                    <button className="button button--gold" onClick={() => document.getElementById("archives")?.scrollIntoView()} type="button">
                       Browse the archives <Icon name="arrow" />
                     </button>
                     <button className="button button--quiet" onClick={() => navigate("ciphers")} type="button">
@@ -202,6 +214,13 @@ function App() {
                   <div className="hero-note"><span className="note-rule" /> A LITTLE DARKNESS. A LITTLE WONDER.</div>
                 </div>
                 <div aria-hidden="true" className="hero-art">
+                  <img
+                    alt=""
+                    className="hero-art-photo"
+                    sizes="(max-width: 640px) 235px, (max-width: 900px) 40vw, 550px"
+                    src="/images/photo-1464822759023-fed622ff2c3b.jpg"
+                    srcSet="/images/14_photo-1464822759023-fed622ff2c3b.jpg 1200w, /images/photo-1464822759023-fed622ff2c3b.jpg 2000w"
+                  />
                   <div className="moon-disc" />
                   <div className="arch arch-outer"><div className="arch arch-inner" /></div>
                   <div className="arch-books"><span /><span /><span /><span /><span /><span /></div>
@@ -351,14 +370,20 @@ function App() {
             </div>
           </section>
         )}
+
+        {view === "tools" && (
+          <ScholarTools books={catalog.books} onRead={setActiveBook} />
+        )}
       </main>
 
+      <AmbientMusicPlayer />
       <footer className="site-footer">
         <div className="footer-inner mx-auto">
           <a aria-label="The Obsidian Athenaeum home" className="brand footer-brand" href="#top" onClick={(event) => { event.preventDefault(); navigate("library"); }}>
             <span aria-hidden="true" className="brand-mark"><Icon name="book" /></span><span className="brand-name">THE OBSIDIAN <span>ATHENAEUM</span></span>
           </a>
           <p>A little darkness. A little wonder. Always another story.</p>
+          <a className="landing-concept-link" href="/landing">Explore the orbital concept</a>
           <span className="footer-colophon">© 2026 THE OBSIDIAN ATHENAEUM</span>
         </div>
       </footer>

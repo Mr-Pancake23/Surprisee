@@ -1,7 +1,8 @@
 # The Obsidian Athenaeum
 
 A responsive digital library with a book archive, a local-first reading vault,
-and 16 literary cipher and anagram challenges. The React/TypeScript frontend
+16 literary cipher and anagram challenges, scholar study tools, and an
+alternate concept landing page at `/landing`. The React/TypeScript frontend
 uses Tailwind CSS; the Node.js backend provides a JSON API, secure accounts,
 server-verified puzzle rewards, and persistent vaults. There is no checkout or
 payment interface.
@@ -53,6 +54,12 @@ CORS or additional origin configuration is needed. Render provides the
 service URL after the first deploy; add a custom domain in the service
 settings if desired.
 
+For a no-cost preview, create a **Web Service** on Render's Free plan instead
+of using the paid Blueprint. Use the Node runtime, the same build and start
+commands, `NODE_ENV=production`, and `DATA_DIR=./data`; do not configure a
+persistent disk. The service can run this way, but its filesystem is
+ephemeral, so account and vault records may be lost after a restart or deploy.
+
 ## Accounts and the issued vault
 
 Visitors can browse, save books, and solve puzzles without creating an
@@ -78,7 +85,7 @@ server/
   store.mjs             Atomic JSON persistence
 src/
   api/                  Typed frontend API client
-  components/           Book, puzzle, account, and reading-room UI
+  components/           Book, puzzle, account, reading, tools, and landing UI
   data/                 Typed catalog models
   App.tsx               Page composition and UI state
   index.css             Tailwind import, theme tokens, responsive styles
@@ -90,6 +97,15 @@ unlock tokens. Keep those values in `server/data/solutions.json` and only
 return a reward after the server verifies a submitted answer. Do not place
 credentials, gateway secrets, or private keys in `src/`, `shared/`, or any
 other file served to the browser.
+
+## Visual assets and sound
+
+Supplied scenic photographs, usable book covers, the favicon, and web manifest
+are bundled under `public/`. Book entries without a supplied valid cover retain
+their illustrated CSS cover. The floating soundscape control offers two
+original Web Audio ambient loops, generated locally when the visitor presses
+Play. Scholar notes and goals are browser-local and are not synced to an
+account.
 
 ## API overview
 
