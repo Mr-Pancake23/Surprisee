@@ -1,0 +1,23 @@
+.site-shell .book-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.site-shell .book-grid > * {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  border-radius: 1.5rem;
+}
+
+.site-shell .book-grid > *:nth-child(6n + 1),
+.site-shell .book-grid > *:nth-child(6n) {
+  grid-column: span 2;
+}
+
+@media (min-width: 900px) {
+  .site-shell .book-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
