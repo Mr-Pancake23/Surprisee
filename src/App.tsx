@@ -296,7 +296,15 @@ function LibraryApp() {
                 )}
               </div>
             </section>
-            <BentoGrid onStart={() => navigate("ciphers")} />
+            <BentoGrid
+              solved={Object.keys(vault.solved).length}
+              total={catalog.puzzles.length}
+              onStart={() => navigate("ciphers")}
+              onVault={() => navigate("vault")}
+              onTools={() => navigate("tools")}
+              onBrowse={() => document.getElementById("archives")?.scrollIntoView()}
+              onToggleTheme={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+            />
             <CallToAction onClick={() => navigate("ciphers")} />
           </>
         )}
