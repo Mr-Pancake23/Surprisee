@@ -12,6 +12,7 @@ import { ReadingDialog } from "./components/ReadingDialog";
 import { ScholarTools } from "./components/ScholarTools";
 import { books, genres, type Book } from "./data/books";
 import { puzzles, type Puzzle } from "./data/puzzles";
+import "./bento.css";
 
 type Theme = "dark" | "light";
 type View = "library" | "vault" | "ciphers" | "tools";
@@ -27,6 +28,12 @@ function readTheme(): Theme {
     return "dark";
   }
   return "dark";
+}
+
+function imagesFirst(list: Book[]) {
+  const hasImage = (book: Book) =>
+    Object.values(book).some((value) => typeof value === "string" && /\.(jpe?g|png|webp|avif)(\?.*)?$/i.test(value));
+  return [...list].sort((a, b) => Number(hasImage(b)) - Number(hasImage(a)));
 }
 
 function App() {
@@ -284,7 +291,7 @@ function LibraryApp() {
                 </div>
                 {filteredBooks.length > 0 ? (
                   <div className="book-grid">
-                    {filteredBooks.slice(0, visibleBookCount).map((book) => (
+                    {imagesFirst(filteredBooks).slice(0, visibleBookCount).map((book) => (
                       <BookCard book={book} key={book.id} onRead={setActiveBook} onToggleSaved={(selected) => void toggleBook(selected)} saved={vault.books.includes(book.id)} />
                     ))}
                   </div>
@@ -372,7 +379,7 @@ function LibraryApp() {
               <div className="vault-section-heading vault-books-heading"><h2>Books set aside <span>{vault.books.length}</span></h2></div>
               {vault.books.length ? (
                 <div className="book-grid">
-                  {catalog.books.filter((book) => vault.books.includes(book.id)).map((book) => (
+                  {imagesFirst(catalog.books.filter((book) => vault.books.includes(book.id))).map((book) => (
                     <BookCard book={book} key={book.id} onRead={setActiveBook} onToggleSaved={(selected) => void toggleBook(selected)} saved />
                   ))}
                 </div>
@@ -438,3 +445,4 @@ function CallToAction({ onClick }: { onClick: () => void }) {
 }
 
 export default App;
+
