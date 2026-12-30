@@ -296,6 +296,7 @@ function LibraryApp() {
                 )}
               </div>
             </section>
+            <BentoGrid onStart={() => navigate("ciphers")} />
             <CallToAction onClick={() => navigate("ciphers")} />
           </>
         )}
