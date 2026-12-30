@@ -1,5 +1,11 @@
 import { useState, type ReactNode } from "react";
-import { BookOpen, Feather, KeyRound, Lamp, Library, Music } from "lucide-react";
+
+const icon = (symbol: string) =>
+  function Icon({ className = "" }: { className?: string }) {
+    return <span aria-hidden className={`inline-grid place-items-center leading-none ${className}`}>{symbol}</span>;
+  };
+const BookOpen = icon("📖"), Feather = icon("🪶"), KeyRound = icon("🗝️"),
+  Lamp = icon("💡"), Library = icon("📚"), Music = icon("🎵");
 
 // Sample values: replace with real data.
 const solved = 6;
@@ -59,7 +65,7 @@ function ReadingRoomCard() {
           on.lamp ? "bg-[radial-gradient(circle_at_top,rgba(251,191,36,0.3),transparent_70%)]" : "bg-black/40"
         }`}
       >
-        <BookOpen className={`h-12 w-12 transition ${on.lamp ? "text-amber-200" : "text-zinc-600"}`} />
+        <BookOpen className={`text-5xl transition ${on.lamp ? "" : "opacity-30 grayscale"}`} />
       </div>
       <ul className="space-y-2">
         {rows.map(({ key, label, Icon }) => (
@@ -108,7 +114,7 @@ function MediaCard() {
       <div className="flex justify-center gap-3" aria-hidden>
         {[Library, Feather, KeyRound].map((Icon, i) => (
           <span key={i} className={`grid h-16 w-16 place-items-center rounded-2xl border border-white/10 bg-white/5 text-violet-200 ${i === 1 ? "-translate-y-2" : ""}`}>
-            <Icon className="h-7 w-7" />
+            <Icon className="text-2xl" />
           </span>
         ))}
       </div>
