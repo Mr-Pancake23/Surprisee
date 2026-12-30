@@ -1,3 +1,4 @@
+import BentoGrid from "./components/BentoGrid";
 import { useEffect, useMemo, useState } from "react";
 import { api, type User, type Vault } from "./api/client";
 import { AccountDialog } from "./components/AccountDialog";
